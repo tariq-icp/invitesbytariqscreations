@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+.font-display-serif {
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-editorial-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-mono-nums {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek dark scrollbar matching studio panel */
+.studio-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(124, 92, 252, 0.35);
+  border-radius: 9999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 92, 252, 0.65);
+}
+
+/* Luxury metallic foil sheen sweep on card hover (compositor-only) */
+.card-foil-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0) 32%,
+    rgba(255, 240, 200, 0.22) 48%,
+    rgba(255, 255, 255, 0.34) 51%,
+    rgba(255, 240, 200, 0.14) 54%,
+    rgba(255, 255, 255, 0) 68%
+  );
+  transform: translateX(-85%) rotate(6deg);
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.group:hover .card-foil-shimmer::after {
+  transform: translateX(85%) rotate(6deg);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-foil-shimmer::after {
+    display: none;
+  }
+}
